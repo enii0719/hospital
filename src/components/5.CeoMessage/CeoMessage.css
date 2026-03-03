@@ -1,0 +1,176 @@
+.ceo-message {
+  padding: 100px 48px;
+  background: var(--bg-white);
+}
+
+.ceo_inner {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 80px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Text side */
+.ceo_text .section_badge {
+  display: inline-block;
+}
+
+.ceo_text .section_title {
+  margin-bottom: 32px;
+}
+
+/* Quote */
+.ceo_quote {
+  position: relative;
+  padding: 24px 28px;
+  background: var(--bg-light);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary);
+  margin-bottom: 32px;
+}
+
+.quote_mark {
+  font-size: 56px;
+  color: var(--primary);
+  opacity: 0.2;
+  line-height: 0;
+  position: absolute;
+  top: 28px;
+  left: 20px;
+  font-family: Georgia, serif;
+}
+
+.ceo_message_text {
+  font-size: 16px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  padding-left: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Signature */
+.ceo_signature {
+  margin-bottom: 32px;
+}
+
+.ceo_signature_line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ceo_signature_line strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.ceo_signature_line span {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* Highlights */
+.ceo_highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ceo_highlight_item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-mid);
+  font-weight: 500;
+}
+
+.highlight_icon {
+  font-size: 20px;
+}
+
+/* Image side */
+.ceo_image_wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.ceo_image_card {
+  width: 100%;
+  max-width: 340px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--bg-white);
+  border: 1.5px solid rgba(10, 79, 143, 0.1);
+}
+
+.ceo_image_placeholder {
+  height: 300px;
+  background: linear-gradient(135deg, var(--accent), #dbeeff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ceo_avatar {
+  font-size: 100px;
+  opacity: 0.8;
+}
+
+.ceo_info_card {
+  padding: 24px;
+  text-align: center;
+}
+
+.ceo_info_title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.ceo_info_role {
+  font-size: 14px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.ceo_info_exp {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(10, 79, 143, 0.15);
+}
+
+.ceo_info_exp span {
+  color: var(--primary-dark);
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .ceo_inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .ceo_image_wrap {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .ceo-message {
+    padding: 64px 20px;
+  }
+}
