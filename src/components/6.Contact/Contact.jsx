@@ -1,6 +1,33 @@
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import "./Contact.css";
 
+// ⬇️ EmailJS тохиргоо — өөрийн Dashboard-аас авна
+const EMAILJS_PUBLIC_KEY = "Re0NGvCAtNk4oN_a4";
+const EMAILJS_SERVICE_ID = "service_vwaxk43";
+const EMAILJS_TEMPLATE_ID = "template_slaad89";
+
 const Contact = () => {
+    const formRef = useRef();
+    const [status, setStatus] = useState("idle"); // idle | sending | success | error
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        setStatus("sending");
+
+        emailjs
+            .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, {
+                publicKey: EMAILJS_PUBLIC_KEY,
+            })
+            .then(() => {
+                setStatus("success");
+                formRef.current.reset();
+            })
+            .catch(() => {
+                setStatus("error");
+            });
+    };
+
     return (
         <section className="contact" id="contact">
             <div className="contact_inner">
@@ -45,7 +72,19 @@ const Contact = () => {
 
                 <div className="contact_form_wrap">
                     <h3 className="form_title">Цаг захиалах</h3>
-                    <form className="contact_form">
+
+                    {status === "success" && (
+                        <div className="form_alert form_alert--success">
+                            ✅ Таны захиалга амжилттай илгээгдлээ! Удахгүй холбогдоно.
+                        </div>
+                    )}
+                    {status === "error" && (
+                        <div className="form_alert form_alert--error">
+                            ❌ Алдаа гарлаа. Дахин оролдоно уу эсвэл утсаар холбогдоно уу.
+                        </div>
+                    )}
+
+                    <form className="contact_form" ref={formRef} onSubmit={handleSubmit}>
                         <div className="form_group">
                             <label htmlFor="name">Овог нэр</label>
                             <input type="text" id="name" name="name" placeholder="Таны бүрэн нэр" required />
@@ -62,18 +101,22 @@ const Contact = () => {
                             <label htmlFor="service">Үйлчилгээний төрөл</label>
                             <select id="service" name="service">
                                 <option value="">— Сонгоно уу —</option>
-                                <option value="checkup">Эмчийн үзлэг</option>
-                                <option value="lab">Лаборатори шинжилгээ</option>
-                                <option value="surgery">Мэс засал</option>
-                                <option value="emergency">Яаралтай тусламж</option>
+                                <option value="Эмчийн үзлэг">Эмчийн үзлэг</option>
+                                <option value="Лаборатори шинжилгээ">Лаборатори шинжилгээ</option>
+                                <option value="Мэс засал">Мэс засал</option>
+                                <option value="Яаралтай тусламж">Яаралтай тусламж</option>
                             </select>
                         </div>
                         <div className="form_group">
                             <label htmlFor="message">Нэмэлт мэдэгдэл</label>
                             <textarea id="message" name="message" rows="4" placeholder="Таны асуулт, хүсэлт..."></textarea>
                         </div>
-                        <button type="submit" className="submit_btn">
-                            Захиалга илгээх →
+                        <button
+                            type="submit"
+                            className="submit_btn"
+                            disabled={status === "sending"}
+                        >
+                            {status === "sending" ? "Илгээж байна..." : "Захиалга илгээх →"}
                         </button>
                     </form>
                 </div>

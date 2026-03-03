@@ -132,6 +132,28 @@
     color: #a0aec0;
 }
 
+/* Status alerts */
+.form_alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.form_alert--success {
+    background: #f0fff4;
+    color: #276749;
+    border: 1px solid #9ae6b4;
+}
+
+.form_alert--error {
+    background: #fff5f5;
+    color: #c53030;
+    border: 1px solid #feb2b2;
+}
+
 /* Submit button */
 .submit_btn {
     width: 100%;
@@ -151,6 +173,13 @@
 .submit_btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 28px rgba(10, 79, 143, 0.4);
+}
+
+.submit_btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 /* Responsive */
