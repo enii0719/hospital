@@ -109,17 +109,12 @@
   border: 1.5px solid rgba(10, 79, 143, 0.1);
 }
 
-.ceo_image_placeholder {
-  height: 300px;
-  background: linear-gradient(135deg, var(--accent), #dbeeff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.ceo_avatar {
-  font-size: 100px;
-  opacity: 0.8;
+.ceo_photo {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .ceo_info_card {

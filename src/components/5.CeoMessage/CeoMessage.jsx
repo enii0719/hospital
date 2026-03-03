@@ -39,9 +39,7 @@ const CeoMessage = () => {
                 </div>
                 <div className="ceo_image_wrap">
                     <div className="ceo_image_card">
-                        <div className="ceo_image_placeholder">
-                            <span className="ceo_avatar">👨‍⚕️</span>
-                        </div>
+                        <img src="/ceo.png" alt="Захирал Д. Баярсайхан" className="ceo_photo" />
                         <div className="ceo_info_card">
                             <p className="ceo_info_title">Д. Баярсайхан</p>
                             <p className="ceo_info_role">Ерөнхий захирал</p>
