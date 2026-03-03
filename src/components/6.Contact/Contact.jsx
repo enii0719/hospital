@@ -15,10 +15,27 @@ const Contact = () => {
         e.preventDefault();
         setStatus("sending");
 
+        const form = formRef.current;
+        const now = new Date();
+        const time = now.toLocaleString("mn-MN", {
+            year: "numeric", month: "long", day: "numeric",
+            hour: "2-digit", minute: "2-digit",
+        });
+
         emailjs
-            .sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, {
-                publicKey: EMAILJS_PUBLIC_KEY,
-            })
+            .send(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                {
+                    name: form.name.value,
+                    phone: form.phone.value,
+                    email: form.email.value,
+                    service: form.service.value,
+                    message: form.message.value,
+                    time,
+                },
+                { publicKey: EMAILJS_PUBLIC_KEY }
+            )
             .then(() => {
                 setStatus("success");
                 formRef.current.reset();
